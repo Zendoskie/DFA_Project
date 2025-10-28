@@ -1,0 +1,32 @@
+/* Additional styles (non-critical). Critical ones are inlined in index.html */
+.input-panel h2, .viz-panel h2 { margin: 8px 0 10px 0; font-size: 16px; }
+.viz-col h3 { margin: 6px 0; font-size: 14px; color: #0f172a; }
+.badge { display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 11px; background: #e2e8f0; color: #0f172a; }
+.muted { color: #64748b; }
+
+/* SVG helpers */
+.edge { stroke: #334155; stroke-width: 1.4; fill: none; }
+.state { fill: white; stroke: #0f172a; stroke-width: 1.5; }
+.state.accept { stroke: #16a34a; }
+.state-label { font-size: 12px; fill: #0f172a; user-select: none; }
+.edge-label { font-size: 11px; fill: #0f172a; user-select: none; }
+.start-arrow { stroke: #334155; stroke-width: 1.4; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }
+thead th { background: #f1f5f9; }
+tbody tr:nth-child(odd) { background: #f8fafc; }
+
+/* Tabs and form */
+.tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.tab { padding: 6px 10px; border-radius: 999px; background: #e2e8f0; color: #0f172a; border: 0; cursor: pointer; }
+.tab.active { background: #0ea5e9; color: white; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+input, select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: white; }
+.form-actions { display: flex; gap: 8px; margin-top: 8px; }
+.secondary { background: #64748b; }
+#form-transitions table { width: 100%; }
+
+

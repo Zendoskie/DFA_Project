@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DFA Minimization</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>DFA Minimization</h1>
+    <div class="actions">
+      <button id="btn-load-sample">Load Sample</button>
+      <button id="btn-validate">Validate</button>
+      <button id="btn-minimize">Minimize</button>
+      <button id="btn-show-table">Show Tables</button>
+      <button id="btn-explain">Explain Minimization</button>
+      <button id="btn-download">Download JSON</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <h2>Input DFA</h2>
+      <div class="tabs">
+        <button class="tab active" id="tab-form">Beginner Form</button>
+        <button class="tab" id="tab-json">Raw JSON</button>
+      </div>
+      <div id="form-wrap">
+        <div class="grid2">
+          <label>States (comma-separated)
+            <input id="form-states" placeholder="e.g., A,B,C" />
+          </label>
+          <label>Alphabet (comma-separated)
+            <input id="form-alphabet" placeholder="e.g., 0,1" />
+          </label>
+        </div>
+        <div class="grid2">
+          <label>Start state
+            <select id="form-start"></select>
+          </label>
+          <label>Accept states
+            <select id="form-accept" multiple size="4"></select>
+          </label>
+        </div>
+        <div>
+          <h3>Transitions</h3>
+          <div id="form-transitions"></div>
+        </div>
+        <div class="form-actions">
+          <button id="btn-form-build">Build JSON</button>
+          <button id="btn-form-reset" class="secondary">Reset</button>
+        </div>
+      </div>
+      <div id="json-wrap" hidden>
+        <h3>Raw JSON</h3>
+        <textarea id="input-json" spellcheck="false" aria-label="DFA JSON"></textarea>
+        <div class="note">Format: { states, alphabet, start, accept, transitions }</div>
+        <div class="form-actions">
+          <button id="btn-json-to-form">Populate Form From JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel viz-panel">
+      <h2>Visualization</h2>
+      <div class="helper muted">Use the buttons above to validate input and minimize. Hover edges to read symbols.</div>
+      <div class="viz-columns">
+        <div class="viz-col">
+          <h3>Original</h3>
+          <div class="viz-wrapper"><svg id="svg-original" class="viz" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet"></svg></div>
+        </div>
+        <div class="viz-col">
+          <h3>Minimized</h3>
+          <div class="viz-wrapper"><svg id="svg-minimized" class="viz" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet"></svg></div>
+        </div>
+      </div>
+      <div id="tables" class="tables" hidden>
+        <h3>Transition Tables</h3>
+        <div class="table-columns">
+          <div>
+            <div class="badge">Original</div>
+            <table id="table-original"></table>
+          </div>
+          <div>
+            <div class="badge">Minimized</div>
+            <table id="table-minimized"></table>
+          </div>
+        </div>
+      </div>
+      <div id="explanation" class="explanation" hidden>
+        <h3>How the Minimization Grouped States</h3>
+        <div id="explanation-content" class="mono"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Built for DFA Minimization (Partition Refinement)</footer>
+
+  <script src="dfa.js"></script>
+  <script src="minimize.js"></script>
+  <script src="app.js"></script>
+</body>
+<style>
+/* Inline minimal critical styles to avoid FOUC during first load */
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif; color: #0f172a; background: #f8fafc; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #0ea5e9; color: white; }
+.topbar h1 { margin: 0; font-size: 18px; }
+.actions { display: flex; gap: 8px; }
+button { padding: 8px 12px; border: 0; border-radius: 6px; background: #1e293b; color: white; cursor: pointer; }
+button:hover { background: #0f172a; }
+.layout { display: grid; grid-template-columns: 420px 1fr; gap: 16px; padding: 16px; }
+.panel { background: white; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); padding: 12px; }
+textarea { width: 100%; height: 300px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; line-height: 1.4; }
+.note { font-size: 12px; color: #64748b; margin-top: 6px; }
+.viz-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.viz-wrapper { display: flex; align-items: center; justify-content: center; width: 100%; }
+.viz { width: min(100%, 800px); height: auto; aspect-ratio: 2 / 1; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; }
+.helper { margin: 6px 0 12px 0; }
+.tables { margin-top: 12px; }
+.table-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.explanation { margin-top: 12px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; white-space: pre-wrap; }
+.footer { padding: 12px 16px; color: #475569; }
+@media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</html>
+
+
